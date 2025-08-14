@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package replication;
+
+
+message WriteRequest {
+  string source = 1;
+  string node = 2;
+}
+
+message WriteResponse {
+  string ack = 1;
+}
+
+service Sequence {
+  rpc OptIn(WriteRequest) returns (WriteResponse);
+  rpc OptOut(WriteRequest) returns (WriteResponse);
+}

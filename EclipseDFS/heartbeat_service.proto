@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package viewservice;
+
+message HeartbeatRequest {
+  string source = 1;
+  string active_nodes = 2;
+}
+
+service ViewService {
+  rpc Heartbeat(HeartbeatRequest) returns (google.protobuf.Empty);
+}

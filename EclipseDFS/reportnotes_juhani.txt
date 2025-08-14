@@ -1,0 +1,22 @@
+problem:
+	splitting files into parts to be distributed
+	sending file parts to other peers
+	recollecting file parts from peers in order to merge files
+
+solution and design:
+	splitting files:
+		solution: implement splitting utility
+		chose "filesplit" because of ease of use and speed, and use of manifest
+		used built-in callback functionality of split to do an FTP send for each file part immediately after splitting, to avoid taking up too much storage space on user's machine
+	sending file parts:
+		solution: have each peer act as FTP server and client, keep server open indefinitely and initiate client connection when needed
+		to avoid clashing keys for file parts, each file part is associated with a file hash that combines user's UUID, file part name, and file contents
+		file hashes contained in a ".parts" logfile for retrieval later
+		file hash associated with peer in Kademlia DHT setup, to properly distribute the file load
+	receiving and merging file parts:
+		solution: retrieve all file parts then use manifest generated when split to recombine the file
+		use ".parts" logfile that contains file hashes to query DHT for file part locations
+
+challenges:
+	issues with FTP client sending, compromises had to be made regarding subdirectories
+	<>

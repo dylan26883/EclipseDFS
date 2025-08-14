@@ -1,0 +1,17 @@
+server/
+*.txt
+!report*.txt
+*_test*.py
+venv/
+.idea/
+.idea/*
+.idea
+merge_out/
+split_out/
+__pycache__/
+node.log
+files.iftp
+*.parts
+*.manifest
+.venv
+_unused/
